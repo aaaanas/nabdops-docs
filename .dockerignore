@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.next
+dist
+coverage
+.env
+.env.local
+.git
+.DS_Store
+uploads
+.tmp

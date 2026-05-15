@@ -1,0 +1,29 @@
+{
+  "name": "nabdops",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c cyan,magenta \"npm run dev --workspace @nabdops/web\" \"npm run dev --workspace @nabdops/api\"",
+    "dev:web": "npm run dev --workspace @nabdops/web",
+    "dev:api": "npm run dev --workspace @nabdops/api",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:generate": "npm run db:generate --workspace @nabdops/api",
+    "db:migrate": "npm run db:migrate --workspace @nabdops/api",
+    "docker:up": "docker compose -f devops/docker-compose.yml up -d",
+    "docker:down": "docker compose -f devops/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
